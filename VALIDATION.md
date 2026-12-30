@@ -16,7 +16,7 @@ python -m pip install -r requirements.txt
 python tools/validate_phms.py /path/to/project
 ```
 
-Run the automated CLI test suite (20 regression tests) from the PHMS repository root:
+Run the automated CLI test suite (22 regression tests) from the PHMS repository root:
 
 ```bash
 python -m unittest discover -s tests -v
@@ -48,7 +48,6 @@ The command exits with status 0 when no errors are found and status 1 when valid
 - Required and optional registered-file existence.
 - UTF-8 and file-size limits.
 - YAML duplicate-key detection; explicit tags, anchors, and aliases are rejected.
-- YAML size and nesting-depth limits.\n- Regression coverage for missing/malformed manifests, unsafe YAML features and resource limits, unsafe paths, invalid roadmap/milestone states, duplicate structured IDs, and inert HTML-containing Markdown.
 - Automated regression tests for missing manifests, malformed YAML, explicit tags and anchors/aliases, oversized/deep YAML, absolute/traversal/backslash/symlink paths, invalid roadmap/milestone states, duplicate structured IDs, and inert HTML-containing Markdown.
 - Roadmap and milestone structured-block schema validation.
 - Duplicate structured-block detection and unique phase, milestone, and per-milestone exit-criterion IDs.
