@@ -101,7 +101,7 @@ The reusable workflow requests read-only repository contents permission. It does
 
 ## PHMS repository continuous integration
 
-The PHMS repository's own GitHub Actions workflow runs on pushes to `main`, pull requests targeting `main`, and manual dispatch. The `validate` job tests Python 3.10, 3.11, 3.12, and 3.13. Each matrix entry installs the declared dependencies, runs the complete test suite, and validates the sample PHMS project as an integration fixture.
+The PHMS repository's own GitHub Actions workflow runs on pushes to `main`, pull requests targeting `main`, and manual dispatch. The `validate` job tests Python 3.12 and 3.13. Each matrix entry installs the declared dependencies, runs the complete test suite, and validates the sample PHMS project as an integration fixture. The validator's declared minimum remains Python 3.10+, although the CI matrix focuses on the primary runtime and the newer compatibility target.
 
 ## Deliberate boundaries
 
