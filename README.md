@@ -21,9 +21,14 @@ It separates project documentation from the tools that display or process it. A 
 2. Register your documents in its `documents` list using repository-relative paths.
 3. Add PHMS frontmatter to documents where a typed document is useful.
 4. Use the templates for [PRDs](templates/PRD.md), [roadmaps](templates/ROADMAP.md), [milestones](templates/MILESTONES.md), and [architecture](templates/ARCHITECTURE.md).
-5. Validate the manifest against [the JSON Schema](schema/project-hub.schema.json), and validate structured roadmap and milestone data against their schemas in `schema/`.
+5. Run the validator:
 
-See [the sample project](examples/sample-project/PROJECT_HUB.md) for a complete example.
+   ```bash
+   python -m pip install -r requirements.txt
+   python tools/validate_phms.py /path/to/your-project
+   ```
+
+See [the sample project](examples/sample-project/PROJECT_HUB.md) for a complete example and [VALIDATION.md](VALIDATION.md) for validator options and checks.
 
 ## Repository layout
 
@@ -35,6 +40,8 @@ This specification repository is organized as follows:
 - `schema/` — machine-readable JSON Schemas for manifests, document frontmatter, roadmap blocks, and milestone blocks.
 - `templates/` — starter documents.
 - `examples/` — complete sample project.
+- `tools/validate_phms.py` — reusable PHMS 0.1 command-line validator.
+- `VALIDATION.md` — validator setup, usage, and validation boundaries.
 - `CHANGELOG.md` — version history.
 
 ## Core principles
