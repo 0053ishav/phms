@@ -29,7 +29,7 @@ documents:
   - id: "architecture"
     type: "architecture"
     title: "Technical Architecture"
-    path: "docs/TECHNICAL_ARCHITECTURE.md"
+    path: "docs/ARCHITECTURE.md"
     section: "Engineering"
 ---
 
