@@ -38,3 +38,22 @@ jobs:
     with:
       project-path: examples/sample-project
       phms-ref: ${{ github.sha }}
+
+  required-check:
+    name: PHMS validation
+    runs-on: ubuntu-latest
+    if: always()
+    needs:
+      - validate
+      - reusable-workflow-smoke-test
+    steps:
+      - name: Confirm all validation jobs passed
+        env:
+          MATRIX_RESULT: ${{ needs.validate.result }}
+          REUSABLE_RESULT: ${{ needs.reusable-workflow-smoke-test.result }}
+        run: |
+          if [[ "$MATRIX_RESULT" != "success" || "$REUSABLE_RESULT" != "success" ]]; then
+            echo "Validation failed: matrix=$MATRIX_RESULT, reusable-workflow=$REUSABLE_RESULT"
+            exit 1
+          fi
+          echo "All PHMS validation checks passed."
