@@ -32,7 +32,7 @@ Each document entry MUST have a unique `id`, a `type`, a `title`, and a `path`. 
 
 Document IDs MUST be unique within the manifest. Paths SHOULD be unique. A consumer MUST reject duplicate IDs and SHOULD report duplicate paths.
 
-Optional project fields include `repository`, `default_branch`, `website`, `owner`, `tags`, and `created_at`. Consumers MUST treat URLs as untrusted input and MUST NOT fetch arbitrary schemes. HTTPS is the only permitted scheme for external URLs in PHMS metadata.
+Optional project fields include `repository`, `default_branch`, `website`, `owner`, `tags`, and `created_at`. When present, `repository` and `website` MUST be absolute HTTPS URLs. Consumers MUST treat URLs as untrusted input and MUST NOT fetch arbitrary schemes.
 
 Optional document fields include `section`, `description`, and `required`. Unknown fields SHOULD be preserved by tools that rewrite manifests.
 
@@ -96,7 +96,7 @@ phases:
 
 The info string MUST be exactly `yaml phms:<type>` for a PHMS structured block. A document MAY contain prose and multiple structured blocks. A consumer SHOULD use the first valid block for a given structured type and MUST report duplicates rather than silently merging them. This draft defines `phms:roadmap` and `phms:milestones` blocks. Other types may be added in later versions.
 
-Structured blocks MUST be parsed as data only. YAML tags, custom object constructors, aliases with unbounded expansion, and duplicate keys SHOULD be rejected. Consumers MUST apply size and nesting limits.
+Structured blocks MUST be parsed as data only. Consumers MUST reject explicit YAML tags, anchors, aliases, and duplicate mapping keys. Consumers MUST apply documented size and nesting limits before or during parsing. Safe parsing MUST NOT construct application-specific objects.
 
 ### 6.1 Roadmap block
 
