@@ -73,7 +73,17 @@ To validate another project, pass its directory path:
 python tools/validate_phms.py C:\path\to\your-project
 ```
 
-## 5. Git commands — no virtual environment needed
+## 5. Run automated CLI tests
+
+Run with `.venv` active from the PHMS repository root:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+The tests use the dependencies already installed for the validator. GitHub Actions runs this suite automatically on pushes and pull requests.
+
+## 6. Git commands — no virtual environment needed
 
 You can run these with or without `.venv` active.
 
@@ -99,7 +109,7 @@ git push
 
 Before editing files, it is generally sensible to run `git pull` so your local branch is up to date. If you have uncommitted changes, inspect them first and resolve any conflicts rather than blindly overwriting work.
 
-## 6. Deactivate the virtual environment
+## 7. Deactivate the virtual environment
 
 When you are finished running Python tools, you can leave the environment:
 
@@ -109,7 +119,7 @@ deactivate
 
 You do not have to deactivate it before running Git commands. It is fine to leave it active while doing Git work; it is simply unnecessary for Git.
 
-## 7. First-time setup from a fresh clone
+## 8. First-time setup from a fresh clone
 
 If `.venv` does not exist yet, create it and install dependencies:
 
@@ -129,7 +139,7 @@ python tools/validate_phms.py examples/sample-project
 
 The `.venv/` directory is ignored by Git. Do not commit it. Each developer creates their own local environment.
 
-## 8. After pulling changes
+## 9. After pulling changes
 
 - If only Markdown, JSON Schema, or documentation changed, you usually do not need to reinstall dependencies.
 - If `requirements.txt` changed, activate `.venv` and run:
