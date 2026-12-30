@@ -13,3 +13,5 @@ All notable changes to PHMS are recorded here.
 - Initial safety, validation, and compatibility requirements.
 - JSON Schemas for structured roadmap and milestone blocks.
 - Normative milestone exit-criterion objects with explicit pending/met/not_met states.
+- Python command-line validator for manifest, document frontmatter, safe paths, and roadmap/milestone structured data.
+- Validator usage documentation, dependency pins, and a GitHub Actions workflow for the sample project.
