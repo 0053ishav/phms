@@ -16,6 +16,14 @@ python -m pip install -r requirements.txt
 python tools/validate_phms.py /path/to/project
 ```
 
+Run the automated CLI test suite from the PHMS repository root:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The test suite uses Python's standard-library `unittest` runner and the dependencies already listed in `requirements.txt`.
+
 Run against the current directory:
 
 ```bash
