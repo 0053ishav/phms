@@ -135,7 +135,8 @@ class ValidatorCliTests(unittest.TestCase):
         manifest["project"]["website"] = "http://example.com"
         self.write_raw_manifest(yaml.safe_dump(manifest, sort_keys=False).rstrip())
         self.assert_rejected("only HTTPS URLs are permitted")
-\n    def test_unsupported_phms_version_is_rejected(self):
+
+    def test_unsupported_phms_version_is_rejected(self):
         self.write_manifest(version="9.9")
         self.assert_rejected("phms_version")
 
