@@ -121,7 +121,21 @@ class ValidatorCliTests(unittest.TestCase):
         self.write_manifest([{"id": "prd", "type": "prd", "title": "PRD", "path": "docs/linked.md"}])
         self.assert_rejected("symlink paths are not permitted")
 
-    def test_unsupported_phms_version_is_rejected(self):
+
+    def test_http_repository_url_is_rejected(self):
+        import yaml
+        manifest = yaml.safe_load((self.project / "PROJECT_HUB.md").read_text(encoding="utf-8").split("---")[1])
+        manifest["project"]["repository"] = "http://example.com/repo"
+        self.write_raw_manifest(yaml.safe_dump(manifest, sort_keys=False).rstrip())
+        self.assert_rejected("only HTTPS URLs are permitted")
+
+    def test_http_website_url_is_rejected(self):
+        import yaml
+        manifest = yaml.safe_load((self.project / "PROJECT_HUB.md").read_text(encoding="utf-8").split("---")[1])
+        manifest["project"]["website"] = "http://example.com"
+        self.write_raw_manifest(yaml.safe_dump(manifest, sort_keys=False).rstrip())
+        self.assert_rejected("only HTTPS URLs are permitted")
+\n    def test_unsupported_phms_version_is_rejected(self):
         self.write_manifest(version="9.9")
         self.assert_rejected("phms_version")
 
