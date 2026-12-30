@@ -20,3 +20,4 @@ All notable changes to PHMS are recorded here.
 - Clarified normative HTTPS-only URL requirements and strict YAML rejection requirements.
 - Reusable GitHub Actions workflow for projects to validate their own PHMS documents on pull requests and pushes.
 - Consumer workflow template and documentation for pinning the PHMS validator version.
+- Tag-triggered release validation workflow that checks the changelog version, runs the test suite, and validates the sample project.
