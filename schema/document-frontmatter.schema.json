@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/0053ishav/phms/blob/main/schema/document-frontmatter.schema.json",
+  "title": "PHMS Document Frontmatter",
+  "description": "Common metadata for an individual PHMS Markdown document. Document-type-specific content is defined separately.",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "phms_version": {"type": "string", "pattern": "^0\\.1(?:\\.\\d+)?$"},
+    "type": {"type": "string"},
+    "title": {"type": "string", "minLength": 1},
+    "status": {"type": "string"},
+    "created_at": {"type": "string", "format": "date"},
+    "updated_at": {"type": "string", "format": "date"},
+    "owner": {"type": "string"},
+    "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+  }
+}
