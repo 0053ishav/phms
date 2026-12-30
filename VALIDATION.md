@@ -16,13 +16,13 @@ python -m pip install -r requirements.txt
 python tools/validate_phms.py /path/to/project
 ```
 
-Run the automated CLI test suite (22 regression tests) from the PHMS repository root:
+Run the automated unit, CLI, security-regression, and JSON Schema integrity tests from the PHMS repository root:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-The test suite uses Python's standard-library `unittest` runner and the dependencies already listed in `requirements.txt`.
+The test suite uses Python's standard-library `unittest` runner and the dependencies already listed in `requirements.txt`. It checks that every JSON Schema declares and conforms to JSON Schema Draft 2020-12.
 
 Run against the current directory:
 
@@ -48,10 +48,15 @@ The command exits with status 0 when no errors are found and status 1 when valid
 - Required and optional registered-file existence.
 - UTF-8 and file-size limits.
 - YAML duplicate-key detection; explicit tags, anchors, and aliases are rejected.
-- Automated regression tests for missing manifests, malformed YAML, explicit tags and anchors/aliases, oversized/deep YAML, absolute/traversal/backslash/symlink paths, invalid roadmap/milestone states, duplicate structured IDs, and inert HTML-containing Markdown.
+- Regression tests for missing manifests, malformed YAML, unsafe YAML features, oversized/deep YAML, unsafe paths, invalid roadmap/milestone states, duplicate structured IDs, and inert HTML-containing Markdown.
+- JSON Schema integrity tests for all schemas under `schema/`, using Draft 2020-12.
 - Roadmap and milestone structured-block schema validation.
 - Duplicate structured-block detection and unique phase, milestone, and per-milestone exit-criterion IDs.
 - A warning when document frontmatter type disagrees with its manifest type.
+
+## Continuous integration
+
+GitHub Actions runs on pushes to `main`, pull requests targeting `main`, and manual dispatch. The `validate` job tests Python 3.10, 3.11, 3.12, and 3.13. Each matrix entry installs the declared dependencies, runs the complete test suite, and validates the sample PHMS project as an integration fixture.
 
 ## Deliberate boundaries
 
