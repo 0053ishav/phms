@@ -11,3 +11,5 @@ All notable changes to PHMS are recorded here.
 - Templates for project manifests, PRDs, roadmaps, milestones, and architecture.
 - Sample project demonstrating registered documents and structured roadmap/milestone blocks.
 - Initial safety, validation, and compatibility requirements.
+- JSON Schemas for structured roadmap and milestone blocks.
+- Normative milestone exit-criterion objects with explicit pending/met/not_met states.
