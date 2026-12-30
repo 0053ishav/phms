@@ -120,3 +120,15 @@ Validating PHMS project: /workspace/my-project
 Result: 0 error(s), 1 warning(s)
 PHMS validation passed.
 ```
+## PHMS release validation
+
+The [release validation workflow](.github/workflows/release.yml) runs whenever a version tag matching `v*` is pushed. It checks out the tagged commit, verifies the tag follows `vMAJOR.MINOR.PATCH` and matches the newest version heading in `CHANGELOG.md`, installs dependencies with Python 3.12, runs the complete test suite, and validates the sample PHMS project.
+
+Push the tag to start validation:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+Wait for the **Release validation** workflow to pass before publishing the GitHub Release. GitHub automatically provides source ZIP and TAR.GZ archives; this workflow does not build a separate executable or publish a PyPI package.
