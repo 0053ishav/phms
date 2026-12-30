@@ -21,5 +21,7 @@ jobs:
           python-version: "3.12"
       - name: Install validator dependencies
         run: python -m pip install -r requirements.txt
+      - name: Run PHMS CLI test suite
+        run: python -m unittest discover -s tests -v
       - name: Validate PHMS sample project
         run: python tools/validate_phms.py examples/sample-project
