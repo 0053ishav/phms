@@ -38,6 +38,51 @@ python tools/validate_phms.py /path/to/project --schema-dir /path/to/phms/schema
 
 The command exits with status 0 when no errors are found and status 1 when validation errors occur. Warnings do not fail validation.
 
+## Reusable GitHub Actions workflow
+
+Projects can run PHMS validation automatically in their own GitHub Actions runners. This avoids a central service cloning and validating every project.
+
+Copy [the caller workflow template](templates/github-actions/phms-validation.yml) into the consuming repository as `.github/workflows/phms-validation.yml`:
+
+```yaml
+name: PHMS validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    uses: 0053ishav/phms/.github/workflows/reusable-validate.yml@v0.1.0
+```
+
+The reusable workflow:
+
+1. Checks out the consuming project.
+2. Checks out the PHMS repository at the selected validator reference.
+3. Installs the validator's Python dependencies.
+4. Validates the consuming project's manifest and registered documents.
+
+The default validator reference is `v0.1.0`. Pin the workflow call to a released PHMS tag (or, for stricter supply-chain control, a full commit SHA) so validation does not change unexpectedly. Before the first release tag exists, use `@main` temporarily and pass `phms-ref: main`:
+
+```yaml
+jobs:
+  validate:
+    uses: 0053ishav/phms/.github/workflows/reusable-validate.yml@main
+    with:
+      phms-ref: main
+```
+
+Optional inputs:
+
+- `project-path`: path to the PHMS project root inside the consuming repository; defaults to `.`.
+- `phms-ref`: tag, branch, or commit used to check out the validator and schemas; defaults to `v0.1.0`.
+- `python-version`: Python version used by the validator; defaults to `3.12`.
+
+The reusable workflow requests read-only repository contents permission. It does not need a project-specific secret or a central backend runner. GitHub Actions minutes are consumed by the repository that calls the workflow. Configure that repository's branch protection or ruleset to require the `Validate PHMS project` check if invalid changes must be blocked from merging.
+
 ## Checks performed
 
 - Root `PROJECT_HUB.md` discovery and required YAML frontmatter.
@@ -54,9 +99,9 @@ The command exits with status 0 when no errors are found and status 1 when valid
 - Duplicate structured-block detection and unique phase, milestone, and per-milestone exit-criterion IDs.
 - A warning when document frontmatter type disagrees with its manifest type.
 
-## Continuous integration
+## PHMS repository continuous integration
 
-GitHub Actions runs on pushes to `main`, pull requests targeting `main`, and manual dispatch. The `validate` job tests Python 3.10, 3.11, 3.12, and 3.13. Each matrix entry installs the declared dependencies, runs the complete test suite, and validates the sample PHMS project as an integration fixture.
+The PHMS repository's own GitHub Actions workflow runs on pushes to `main`, pull requests targeting `main`, and manual dispatch. The `validate` job tests Python 3.10, 3.11, 3.12, and 3.13. Each matrix entry installs the declared dependencies, runs the complete test suite, and validates the sample PHMS project as an integration fixture.
 
 ## Deliberate boundaries
 
