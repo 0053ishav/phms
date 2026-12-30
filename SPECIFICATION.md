@@ -100,15 +100,17 @@ Structured blocks MUST be parsed as data only. YAML tags, custom object construc
 
 ### 6.1 Roadmap block
 
-A roadmap block contains `phms_version` and a `phases` array. Each phase MUST have `id`, `title`, and `status`. Allowed status values are `planned`, `in_progress`, `completed`, and `cancelled`. Optional fields are `description`, `start_date`, `target_date`, `owner`, `outcomes`, and `dependencies`.
+A roadmap block contains `phms_version` and a `phases` array. Each phase MUST have `id`, `title`, and `status`. Allowed status values are `planned`, `in_progress`, `completed`, and `cancelled`. Optional fields are `description`, `start_date`, `target_date`, `owner`, `outcomes`, and `dependencies`. Phase IDs MUST be unique within the block.
 
 Dates MUST use ISO 8601 calendar date form (`YYYY-MM-DD`). A phase's dates are planning targets, not proof of completion.
 
 ### 6.2 Milestones block
 
-A milestones block contains `phms_version` and a `milestones` array. Each milestone MUST have `id`, `title`, and `status`. Allowed status values are `planned`, `in_progress`, `completed`, and `blocked`. Optional fields are `target_date`, `description`, `owner`, and `exit_criteria`.
+A milestones block contains `phms_version` and a `milestones` array. Each milestone MUST have `id`, `title`, and `status`. Allowed status values are `planned`, `in_progress`, `completed`, and `blocked`. Optional fields are `target_date`, `description`, `owner`, `goal`, `deliverables`, and `exit_criteria`.
 
-Each exit criterion MUST have `id`, `description`, and `status`; criterion status is `pending`, `met`, or `not_met`. A milestone MUST NOT be automatically marked completed merely because its target date has passed.
+Each exit criterion MUST be an object with `id`, `description`, and `status`; criterion status is `pending`, `met`, or `not_met`. A criterion ID MUST be unique within its milestone. Milestone IDs MUST be unique within the block. A milestone MUST NOT be automatically marked completed merely because its target date has passed.
+
+The normative JSON Schemas are `schema/roadmap-block.schema.json` and `schema/milestones-block.schema.json`. Consumers SHOULD validate structured blocks against the matching schema after safe YAML parsing. JSON Schema validation does not replace duplicate-ID checks, duplicate-key rejection, YAML resource limits, or validation of the Markdown fence info string.
 
 ## 7. Markdown compatibility and safety
 
