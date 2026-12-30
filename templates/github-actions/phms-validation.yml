@@ -1,0 +1,15 @@
+name: PHMS validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    uses: 0053ishav/phms/.github/workflows/reusable-validate.yml@v0.1.0
+    # Optional:
+    # with:
+    #   project-path: "."
+    #   python-version: "3.12"
