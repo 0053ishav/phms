@@ -27,9 +27,9 @@
           "type": "string",
           "enum": ["planned", "active", "paused", "completed", "archived"]
         },
-        "repository": {"type": "string", "format": "uri"},
+        "repository": {"type": "string", "format": "uri", "pattern": "^https://"},
         "default_branch": {"type": "string"},
-        "website": {"type": "string", "format": "uri"},
+        "website": {"type": "string", "format": "uri", "pattern": "^https://"},
         "owner": {"type": "string"},
         "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
         "created_at": {"type": "string", "format": "date"}
