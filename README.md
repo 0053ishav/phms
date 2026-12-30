@@ -21,7 +21,7 @@ It separates project documentation from the tools that display or process it. A 
 2. Register your documents in its `documents` list using repository-relative paths.
 3. Add PHMS frontmatter to documents where a typed document is useful.
 4. Use the templates for [PRDs](templates/PRD.md), [roadmaps](templates/ROADMAP.md), [milestones](templates/MILESTONES.md), and [architecture](templates/ARCHITECTURE.md).
-5. Validate the manifest against [the JSON Schema](schema/project-hub.schema.json).
+5. Validate the manifest against [the JSON Schema](schema/project-hub.schema.json), and validate structured roadmap and milestone data against their schemas in `schema/`.
 
 See [the sample project](examples/sample-project/PROJECT_HUB.md) for a complete example.
 
@@ -32,7 +32,7 @@ A compatible project can use any directory structure. PHMS does not require proj
 This specification repository is organized as follows:
 
 - `SPECIFICATION.md` — normative format rules.
-- `schema/` — machine-readable JSON Schemas.
+- `schema/` — machine-readable JSON Schemas for manifests, document frontmatter, roadmap blocks, and milestone blocks.
 - `templates/` — starter documents.
 - `examples/` — complete sample project.
 - `CHANGELOG.md` — version history.
