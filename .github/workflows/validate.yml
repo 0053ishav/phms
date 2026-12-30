@@ -31,3 +31,10 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Validate PHMS sample project
         run: python tools/validate_phms.py examples/sample-project
+
+  reusable-workflow-smoke-test:
+    name: Test reusable workflow
+    uses: ./.github/workflows/reusable-validate.yml
+    with:
+      project-path: examples/sample-project
+      phms-ref: ${{ github.sha }}
