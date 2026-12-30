@@ -48,7 +48,7 @@ jobs:
 
           changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
           version_match = re.search(
-              r"^## \\[(\\d+\\.\\d+\\.\\d+)\\](?:\\s|$)",
+              r"^## \[(\d+\.\d+\.\d+)\](?:\s|$)",
               changelog,
               re.MULTILINE,
           )
