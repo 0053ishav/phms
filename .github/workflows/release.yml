@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      release-tag:
+        description: Existing release tag to validate
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -15,6 +21,8 @@ jobs:
     steps:
       - name: Check out tagged release
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release-tag || github.ref }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -23,10 +31,11 @@ jobs:
 
       - name: Verify tag matches the latest changelog version
         env:
-          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_TAG: ${{ inputs.release-tag || github.ref_name }}
         run: |
           python - <<'PY'
           import os
+          import re
           from pathlib import Path
 
           tag = os.environ["RELEASE_TAG"]
@@ -38,13 +47,15 @@ jobs:
               raise SystemExit(f"Invalid release tag: {tag!r}. Expected vMAJOR.MINOR.PATCH.")
 
           changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
-          release_headings = [
-              line for line in changelog.splitlines() if line.startswith("## [") and line.endswith("]")
-          ]
-          if not release_headings:
+          version_match = re.search(
+              r"^## \\[(\\d+\\.\\d+\\.\\d+)\\](?:\\s|$)",
+              changelog,
+              re.MULTILINE,
+          )
+          if not version_match:
               raise SystemExit("No versioned release heading found in CHANGELOG.md.")
 
-          changelog_version = release_headings[0][4:-1]
+          changelog_version = version_match.group(1)
           if tag_version != changelog_version:
               raise SystemExit(f"Tag version {tag_version} does not match latest CHANGELOG.md version {changelog_version}.")
 
