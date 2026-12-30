@@ -28,6 +28,8 @@ It separates project documentation from the tools that display or process it. A 
    python tools/validate_phms.py /path/to/your-project
    ```
 
+For automatic validation on every pull request and push to your default branch, add the [reusable GitHub Actions workflow](templates/github-actions/phms-validation.yml) to your project at `.github/workflows/phms-validation.yml`. See [VALIDATION.md](VALIDATION.md) for setup details.
+
 See [the sample project](examples/sample-project/PROJECT_HUB.md) for a complete example and [VALIDATION.md](VALIDATION.md) for validator options and checks.
 
 ## Repository layout
@@ -38,9 +40,10 @@ This specification repository is organized as follows:
 
 - `SPECIFICATION.md` — normative format rules.
 - `schema/` — machine-readable JSON Schemas for manifests, document frontmatter, roadmap blocks, and milestone blocks.
-- `templates/` — starter documents.
+- `templates/` — starter documents and a reusable GitHub Actions caller workflow.
 - `examples/` — complete sample project.
 - `tools/validate_phms.py` — reusable PHMS 0.1 command-line validator.
+- `.github/workflows/reusable-validate.yml` — reusable GitHub Actions workflow for consuming repositories.
 - `VALIDATION.md` — validator setup, usage, and validation boundaries.
 - `CHANGELOG.md` — version history.
 

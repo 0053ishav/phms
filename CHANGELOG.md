@@ -18,4 +18,5 @@ All notable changes to PHMS are recorded here.
 - Expanded validator regression suite covering missing and malformed manifests, YAML resource limits and unsafe features, absolute/traversal/backslash/symlink paths, invalid milestone states, duplicate milestone and exit-criterion IDs, and inert handling of HTML-containing Markdown.
 - CI execution of the validator unit-test suite.
 - Clarified normative HTTPS-only URL requirements and strict YAML rejection requirements.
-- Corrected the project-manifest template architecture document path to match the supplied architecture template.
+- Reusable GitHub Actions workflow for projects to validate their own PHMS documents on pull requests and pushes.
+- Consumer workflow template and documentation for pinning the PHMS validator version.
