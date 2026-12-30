@@ -14,4 +14,7 @@ All notable changes to PHMS are recorded here.
 - JSON Schemas for structured roadmap and milestone blocks.
 - Normative milestone exit-criterion objects with explicit pending/met/not_met states.
 - Python command-line validator for manifest, document frontmatter, safe paths, and roadmap/milestone structured data.
-- Validator usage documentation, dependency pins, and a GitHub Actions workflow for the sample project.\n- Expanded validator regression suite covering missing and malformed manifests, YAML resource limits and unsafe features, absolute/traversal/backslash/symlink paths, invalid milestone states, duplicate milestone and exit-criterion IDs, and inert handling of HTML-containing Markdown.\n- CI execution of the validator unit-test suite.
+- Validator usage documentation, dependency pins, and a GitHub Actions workflow for the sample project.
+- Expanded validator regression suite covering missing and malformed manifests, YAML resource limits and unsafe features, absolute/traversal/backslash/symlink paths, invalid milestone states, duplicate milestone and exit-criterion IDs, and inert handling of HTML-containing Markdown.\n- CI execution of the validator unit-test suite.
+- Clarified normative HTTPS-only URL requirements and strict YAML rejection requirements.
+- Corrected the project-manifest template architecture document path to match the supplied architecture template.
