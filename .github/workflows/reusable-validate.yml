@@ -1,0 +1,54 @@
+name: Reusable PHMS validation
+
+on:
+  workflow_call:
+    inputs:
+      project-path:
+        description: Path to the PHMS project root inside the caller repository
+        required: false
+        type: string
+        default: "."
+      phms-ref:
+        description: PHMS tag, branch, or commit to use for the validator and schemas
+        required: false
+        type: string
+        default: "v0.1.0"
+      python-version:
+        description: Python version used to run the validator
+        required: false
+        type: string
+        default: "3.12"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate PHMS project
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the consuming project
+        uses: actions/checkout@v4
+
+      - name: Check out PHMS validator
+        uses: actions/checkout@v4
+        with:
+          repository: 0053ishav/phms
+          ref: ${{ inputs.phms-ref }}
+          path: .phms-validator
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python-version }}
+
+      - name: Install PHMS validator dependencies
+        run: python -m pip install -r .phms-validator/requirements.txt
+
+      - name: Validate project
+        env:
+          PROJECT_PATH: ${{ inputs.project-path }}
+        run: >-
+          python .phms-validator/tools/validate_phms.py
+          "$PROJECT_PATH"
+          --schema-dir .phms-validator/schema
