@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/0053ishav/phms/blob/main/schema/project-hub.schema.json",
+  "title": "PHMS Project Manifest",
+  "description": "Schema for the YAML frontmatter object in a PHMS PROJECT_HUB.md file. The Markdown body is not part of this schema.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["phms_version", "project", "documents"],
+  "properties": {
+    "phms_version": {
+      "type": "string",
+      "pattern": "^0\\.1(?:\\.\\d+)?$"
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id", "name", "description", "status"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "minLength": 2
+        },
+        "name": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "minLength": 1},
+        "status": {
+          "type": "string",
+          "enum": ["planned", "active", "paused", "completed", "archived"]
+        },
+        "repository": {"type": "string", "format": "uri"},
+        "default_branch": {"type": "string"},
+        "website": {"type": "string", "format": "uri"},
+        "owner": {"type": "string"},
+        "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "created_at": {"type": "string", "format": "date"}
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id", "type", "title", "path"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+          "type": {
+            "type": "string",
+            "enum": ["prd", "strategy", "roadmap", "milestones", "architecture", "security", "data-model", "ux", "api", "operations", "testing", "changelog", "custom"]
+          },
+          "title": {"type": "string", "minLength": 1},
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+\\.md$"
+          },
+          "section": {"type": "string"},
+          "description": {"type": "string"},
+          "required": {"type": "boolean", "default": true}
+        }
+      }
+    }
+  }
+}
