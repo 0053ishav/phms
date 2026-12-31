@@ -159,6 +159,38 @@ class ValidatorCliTests(unittest.TestCase):
         self.write_manifest([{"id": "milestones", "type": "milestones", "title": "Milestones", "path": "docs/PRD.md"}])
         self.assert_rejected("is not one of")
 
+    def test_milestone_planned_and_actual_dates_are_valid(self):
+        content = (
+            "```yaml phms:milestones\nphms_version: \"0.1\"\n"
+            "milestones:\n  - id: mvp\n    title: MVP\n    status: completed\n"
+            "    start_date: 2027-01-01\n    target_date: 2027-01-31\n"
+            "    completed_at: 2027-01-29\n```\n"
+        )
+        (self.project / "docs" / "PRD.md").write_text(content, encoding="utf-8")
+        self.write_manifest([{"id": "milestones", "type": "milestones", "title": "Milestones", "path": "docs/PRD.md"}])
+        result = self.run_validator()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_invalid_milestone_calendar_date_is_rejected(self):
+        content = (
+            "```yaml phms:milestones\nphms_version: \"0.1\"\n"
+            "milestones:\n  - id: mvp\n    title: MVP\n    status: planned\n"
+            "    target_date: 2027-02-30\n```\n"
+        )
+        (self.project / "docs" / "PRD.md").write_text(content, encoding="utf-8")
+        self.write_manifest([{"id": "milestones", "type": "milestones", "title": "Milestones", "path": "docs/PRD.md"}])
+        self.assert_rejected("is not a \'date\'")
+
+    def test_completed_at_requires_completed_status(self):
+        content = (
+            "```yaml phms:milestones\nphms_version: \"0.1\"\n"
+            "milestones:\n  - id: mvp\n    title: MVP\n    status: in_progress\n"
+            "    completed_at: 2027-01-29\n```\n"
+        )
+        (self.project / "docs" / "PRD.md").write_text(content, encoding="utf-8")
+        self.write_manifest([{"id": "milestones", "type": "milestones", "title": "Milestones", "path": "docs/PRD.md"}])
+        self.assert_rejected("completed")
+
     def test_duplicate_milestone_ids_are_rejected(self):
         content = (
             "\x60\x60\x60yaml phms:milestones\nphms_version: \"0.1\"\n"
