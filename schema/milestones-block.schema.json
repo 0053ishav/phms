@@ -92,8 +92,32 @@
                 }
               }
             }
+          },
+          "start_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "completed_at": {
+            "type": "string",
+            "format": "date"
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "completed_at"
+              ]
+            },
+            "then": {
+              "properties": {
+                "status": {
+                  "const": "completed"
+                }
+              }
+            }
+          }
+        ]
       }
     }
   }

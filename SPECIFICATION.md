@@ -108,7 +108,16 @@ Dates MUST use ISO 8601 calendar date form (`YYYY-MM-DD`). A phase's dates are p
 
 A milestones block contains `phms_version` and a `milestones` array. Each milestone MUST have `id`, `title`, and `status`. Allowed status values are `planned`, `in_progress`, `completed`, and `blocked`. Optional fields are `target_date`, `description`, `owner`, `goal`, `deliverables`, and `exit_criteria`.
 
+Optional milestone date fields are:
+- `start_date`: planned start date for the milestone.
+- `target_date`: planned target or due date for the milestone.
+- `completed_at`: actual calendar date on which the milestone was completed.
+
+All milestone dates MUST use ISO 8601 calendar date form (`YYYY-MM-DD`). `start_date` and `target_date` describe the plan; they MUST NOT be treated as evidence that work started or finished. `completed_at` records an actual completion date and MUST only be present when the milestone status is `completed`. When the status is completed but the actual date is unknown, `completed_at` MAY be omitted. Consumers MUST NOT infer it from `target_date`, the current date, commit timestamps, or milestone ordering.
+
 Each exit criterion MUST be an object with `id`, `description`, and `status`; criterion status is `pending`, `met`, or `not_met`. A criterion ID MUST be unique within its milestone. Milestone IDs MUST be unique within the block. A milestone MUST NOT be automatically marked completed merely because its target date has passed.
+
+These fields describe the current milestone record, not a history of status changes. PHMS does not define a milestone event log or status-transition history.
 
 The normative JSON Schemas are `schema/roadmap-block.schema.json` and `schema/milestones-block.schema.json`. Consumers SHOULD validate structured blocks against the matching schema after safe YAML parsing. JSON Schema validation does not replace duplicate-ID checks, duplicate-key rejection, YAML resource limits, or validation of the Markdown fence info string.
 

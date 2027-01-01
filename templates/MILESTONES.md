@@ -18,6 +18,7 @@ milestones:
   - id: "mvp"
     title: "MVP ready"
     status: "planned"
+    start_date: "2027-02-01"
     target_date: "2027-02-28"
     description: "The first usable release meets the agreed product scope."
     exit_criteria:
@@ -28,6 +29,8 @@ milestones:
         description: "Release and rollback procedures are documented."
         status: "pending"
 ```
+
+`start_date` and `target_date` are planned dates. When a milestone is completed, add `completed_at` with the actual completion date if it is known. Do not use a target date as a substitute for the actual completion date.
 
 ## Milestone notes
 

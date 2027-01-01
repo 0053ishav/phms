@@ -95,8 +95,9 @@ The reusable workflow requests read-only repository contents permission. It does
 - YAML duplicate-key detection; explicit tags, anchors, and aliases are rejected.
 - Regression tests for missing manifests, malformed YAML, unsafe YAML features, oversized/deep YAML, unsafe paths, invalid roadmap/milestone states, duplicate structured IDs, and inert HTML-containing Markdown.
 - JSON Schema integrity tests for all schemas under `schema/`, using Draft 2020-12.
-- Roadmap and milestone structured-block schema validation.
+- Roadmap and milestone structured-block schema validation, including optional milestone planned start, target, and actual completion dates.
 - Duplicate structured-block detection and unique phase, milestone, and per-milestone exit-criterion IDs.
+- Milestone date fields use ISO 8601 calendar dates; an actual completion date is only valid for a completed milestone.
 - A warning when document frontmatter type disagrees with its manifest type.
 
 ## PHMS repository continuous integration

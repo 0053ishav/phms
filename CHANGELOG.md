@@ -2,6 +2,13 @@
 
 All notable changes to PHMS are recorded here.
 
+## [Unreleased]
+
+### Added
+
+- Optional milestone `start_date` and actual `completed_at` fields, clarifying planned dates versus verified completion dates.
+- Schema and validator regression coverage for milestone date formats and completion-date status rules.
+
 ## [0.1.0] — 2026-12-31
 
 ### Added
