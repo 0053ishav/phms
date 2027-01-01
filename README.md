@@ -35,7 +35,7 @@ See [the sample project](examples/sample-project/PROJECT_HUB.md) for a complete 
 
 ## Repository layout
 
-A compatible project can use any directory structure. PHMS does not require projects to move existing files. The only discovery convention is a root-level `PROJECT_HUB.md` manifest (unless a consumer explicitly supports another location).
+A compatible project can use any directory structure. PHMS does not require projects to move existing files. PHMS defines two root-level discovery conventions: the required `PROJECT_HUB.md` manifest and the optional `CHANGELOG.md` release history. The changelog path is fixed and MUST NOT be registered or overridden in the manifest.
 
 This specification repository is organized as follows:
 
