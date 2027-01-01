@@ -18,6 +18,12 @@ class SchemaIntegrityTests(unittest.TestCase):
                 schema = json.loads(path.read_text(encoding="utf-8"))
                 self.assertEqual(schema.get("$schema"), DRAFT_2020_12)
 
+    def test_changelog_is_not_a_manifest_document_type(self):
+        schema = json.loads((SCHEMA_DIR / "project-hub.schema.json").read_text(encoding="utf-8"))
+        allowed_types = schema["properties"]["documents"]["items"]["properties"]["type"]["enum"]
+        self.assertNotIn("changelog", allowed_types)
+
+
     def test_every_schema_is_valid_under_draft_2020_12(self):
         schema_files = sorted(SCHEMA_DIR.glob("*.schema.json"))
         self.assertTrue(schema_files, "No JSON Schema files were found")

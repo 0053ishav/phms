@@ -4,6 +4,10 @@ All notable changes to PHMS are recorded here. This file follows the PHMS change
 
 ## [Unreleased]
 
+### Changed
+
+- Make the root `CHANGELOG.md` path a fixed convention and prohibit registering changelogs in `PROJECT_HUB.md`.
+- Clarify root-level manifest and changelog discovery in the README.
 
 ### Added
 

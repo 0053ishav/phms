@@ -21,7 +21,8 @@ It separates project documentation from the tools that display or process it. A 
 2. Register your documents in its `documents` list using repository-relative paths.
 3. Add PHMS frontmatter to documents where a typed document is useful.
 4. Use the templates for [PRDs](templates/PRD.md), [roadmaps](templates/ROADMAP.md), [milestones](templates/MILESTONES.md), and [architecture](templates/ARCHITECTURE.md).
-5. Run the validator:
+5. Optionally maintain a root-level `CHANGELOG.md` for notable changes. It follows the fixed PHMS changelog convention and is discovered automatically; do not register it in `PROJECT_HUB.md`.
+6. Run the validator:
 
    ```bash
    python -m pip install -r requirements.txt
@@ -34,7 +35,7 @@ See [the sample project](examples/sample-project/PROJECT_HUB.md) for a complete 
 
 ## Repository layout
 
-A compatible project can use any directory structure. PHMS does not require projects to move existing files. The only discovery convention is a root-level `PROJECT_HUB.md` manifest (unless a consumer explicitly supports another location).
+A compatible project can use any directory structure. PHMS does not require projects to move existing files. PHMS defines two root-level discovery conventions: the required `PROJECT_HUB.md` manifest and the optional `CHANGELOG.md` release history. The changelog path is fixed and MUST NOT be registered or overridden in the manifest.
 
 This specification repository is organized as follows:
 
@@ -49,7 +50,7 @@ This specification repository is organized as follows:
 
 ## Core principles
 
-1. **Manifest is the registry.** Consumers discover registered documents from `PROJECT_HUB.md`; they must not guess document paths from filenames.
+1. **Manifest is the registry.** Consumers discover registered documents from `PROJECT_HUB.md`; the root `CHANGELOG.md` is the sole fixed-path exception and is discovered automatically when present.
 2. **Markdown is the content format.** Documents remain readable in GitHub and standard Markdown viewers.
 3. **Structured data is explicit.** A renderer must not infer status, dates, ownership, or progress from prose.
 4. **Unknown types remain usable.** Consumers should fall back to safe Markdown rendering when a document type is not recognized.
