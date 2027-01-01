@@ -71,7 +71,7 @@ PHMS 0.1 defines these initial types:
 | `api` | API contracts and integration details |
 | `operations` | Operational procedures and runbooks |
 | `testing` | Test strategy and quality requirements |
-| `changelog` | Human-readable change history |
+| `changelog` | Human-readable change history following the PHMS changelog convention in §5.1 |
 | `custom` | Any other document type |
 
 Consumers MUST support safe generic Markdown rendering for every type. They MAY provide specialized renderers for recognized types. Unknown types MUST NOT cause a project to fail to load.
@@ -154,3 +154,105 @@ A **PHMS project** has a valid root manifest and registered Markdown documents. 
 ## 12. Open draft areas
 
 The following are intentionally not standardized in 0.1: task synchronization, permissions, dependencies across repositories, custom renderer plugins, localization, binary assets, and release automation. These should be considered through proposals rather than improvised incompatible conventions.
+
+
+### 5.1 Changelog standard
+
+A PHMS project that maintains a user-facing or maintainer-facing release history SHOULD keep it in a root-level `CHANGELOG.md`. The manifest MAY register this file with document type `changelog`. PHMS does not require every project to publish releases or maintain a changelog.
+
+The PHMS changelog convention is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html), with the requirements below. The file MUST be UTF-8 Markdown and MUST remain a human-maintained project record. Release automation MAY extract a version section, but MUST NOT replace the version-controlled changelog with generated PR summaries.
+
+#### 5.1.1 Document structure
+
+A conforming PHMS changelog MUST:
+
+- Use the filename `CHANGELOG.md` at the repository root unless the manifest explicitly registers a different path.
+- Start with a level-one heading named `Changelog`.
+- Provide a short explanation that the file records notable changes.
+- Place an `[Unreleased]` section before all released versions when unreleased changes are being tracked.
+- List released versions in descending version order (newest first).
+- Use one level-two heading per release, formatted as `## [MAJOR.MINOR.PATCH] - YYYY-MM-DD`. The date MUST be the release date, not the date the entry was drafted.
+- Use the literal `Unreleased` label for unreleased work; do not assign a version number or release date until the release is made.
+
+A version heading MUST use the same version as its Git tag without the leading `v`. For example, tag `v1.2.3` corresponds to heading `## [1.2.3] - 2027-01-01`. Projects MAY link version headings to compare URLs, but the visible heading MUST retain this form.
+
+Pre-release identifiers MAY be appended according to SemVer, for example `## [1.2.3-rc.1] - 2027-01-01`. Build metadata MAY be used in tags but SHOULD NOT be used to distinguish changelog sections.
+
+#### 5.1.2 Change categories
+
+Entries SHOULD be grouped under these level-three headings, in this order when present:
+
+1. `Added` — new user-visible features, capabilities, or supported interfaces.
+2. `Changed` — changes to existing behavior, workflows, defaults, or interfaces that are not fixes.
+3. `Deprecated` — features or interfaces that remain available but are scheduled for removal.
+4. `Removed` — features, interfaces, or behavior removed in this release.
+5. `Fixed` — bug fixes and corrections.
+6. `Security` — security fixes, hardening, and vulnerability-related changes.
+
+A project MAY add clearly named categories when the standard categories do not fit (for example, `Performance`, `Developer Experience`, or `Infrastructure`). Projects SHOULD prefer the standard categories for interoperability and MUST NOT use a category heading that misrepresents an entry.
+
+#### 5.1.3 Entry requirements
+
+Each entry MUST:
+
+- Describe the outcome or behavior change, not merely repeat a commit message.
+- Be understandable without reading the corresponding pull request.
+- Be concise and use one bullet per independently meaningful change.
+- Avoid confidential information, credentials, private URLs, and exploitable vulnerability details.
+- Be placed under the category that best describes its primary effect.
+
+Entries SHOULD mention affected components or users when that context is useful. Breaking changes MUST be clearly identified, preferably with a `**Breaking:**` prefix, and MUST explain the migration or remediation required. A security entry SHOULD describe impact and remediation without publishing exploit instructions; embargoed issues MUST NOT be disclosed before coordinated publication.
+
+Purely internal changes MAY be omitted when they do not materially affect users, operators, contributors, compatibility, security, or the ability to build and maintain the project. Dependency updates SHOULD be recorded when they change supported behavior, security posture, compatibility, or deployment requirements.
+
+#### 5.1.4 Unreleased changes and release preparation
+
+Contributors SHOULD add entries to `[Unreleased]` in the same pull request as the change. Entries SHOULD be written for the eventual reader, not as a chronological development log.
+
+When releasing a version, maintainers MUST:
+
+1. Review and edit the `[Unreleased]` entries for accuracy and clarity.
+2. Move those entries under a new version heading with the actual release date.
+3. Create a fresh `[Unreleased]` section above the released version.
+4. Ensure the version heading matches the release tag (without its `v` prefix).
+5. Ensure the release notes published by automation use the corresponding section from `CHANGELOG.md`, when that automation is configured to publish changelog content.
+
+A release MUST NOT be published from a changelog section that is missing or empty. Automation SHOULD fail closed rather than generate substitute notes from commits, pull request titles, or labels.
+
+#### 5.1.5 Example
+
+```markdown
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+## [Unreleased]
+
+### Added
+- Add an export option for project reports.
+
+### Fixed
+- Preserve the selected filter when returning to the project list.
+
+## [1.2.0] - 2027-01-01
+
+### Added
+- Add project report exports in CSV format.
+
+### Changed
+- Make report date ranges use the project's configured timezone.
+
+### Fixed
+- Correct totals when a report contains archived items.
+
+## [1.1.1] - 2026-12-15
+
+### Fixed
+- Prevent duplicate report rows after refreshing the page.
+```
+
+#### 5.1.6 Validation and compatibility
+
+A PHMS validator MAY provide optional changelog linting. When implemented, it SHOULD check heading syntax, version order, ISO 8601 release dates, duplicate version headings, category names, and the presence of content in released sections. A validator MUST NOT require projects to maintain a changelog unless their manifest or project policy declares one required.
+
+Changelog validation MUST treat the file as Markdown text. It MUST NOT execute embedded HTML, MDX, scripts, or code fences. Consumers MUST render it using the same Markdown safety rules as other PHMS documents.
