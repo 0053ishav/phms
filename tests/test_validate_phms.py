@@ -98,6 +98,13 @@ class ValidatorCliTests(unittest.TestCase):
         self.write_manifest(docs)
         self.assert_rejected("duplicate document id")
 
+    def test_changelog_cannot_be_registered_in_manifest(self):
+        (self.project / "CHANGELOG.md").write_text("# Changelog\\n", encoding="utf-8")
+        self.write_manifest([
+            {"id": "changelog", "type": "changelog", "title": "Changelog", "path": "CHANGELOG.md"}
+        ])
+        self.assert_rejected("is not one of")
+
     def test_path_traversal_is_rejected(self):
         self.write_manifest([{"id": "prd", "type": "prd", "title": "PRD", "path": "../outside.md"}])
         self.assert_rejected("path must be normalized")
