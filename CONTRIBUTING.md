@@ -24,6 +24,7 @@ Thanks for helping improve PHMS.
 - [ ] The normative wording is unambiguous.
 - [ ] Schema and examples agree with the specification.
 - [ ] Security and path-safety implications are considered.
+- [ ] The `[Unreleased]` section in `CHANGELOG.md` is updated for notable changes.
 - [ ] Existing documents can still be rendered safely.
 
 ## Versioning

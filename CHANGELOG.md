@@ -1,8 +1,9 @@
 # Changelog
 
-All notable changes to PHMS are recorded here.
+All notable changes to PHMS are recorded here. This file follows the PHMS changelog convention in [SPECIFICATION.md](SPECIFICATION.md#51-changelog-standard), based on Keep a Changelog and Semantic Versioning.
 
 ## [Unreleased]
+
 
 ### Added
 
