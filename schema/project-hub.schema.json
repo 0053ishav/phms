@@ -45,7 +45,7 @@
           "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
           "type": {
             "type": "string",
-            "enum": ["prd", "strategy", "roadmap", "milestones", "architecture", "security", "data-model", "ux", "api", "operations", "testing", "changelog", "custom"]
+            "enum": ["prd", "strategy", "roadmap", "milestones", "architecture", "security", "data-model", "ux", "api", "operations", "testing", "custom"]
           },
           "title": {"type": "string", "minLength": 1},
           "path": {
